@@ -15,6 +15,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../app/auth/AuthContext";
+import { IdsMark } from "@/components/IdsMark";
 
 export default function LoginPage() {
     const [email, setEmail] = useState("");
@@ -65,10 +66,13 @@ export default function LoginPage() {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gray-50">
-            <div className="max-w-md w-full space-y-8 p-8 bg-white rounded-lg shadow">
+        <div className="min-h-dvh flex items-center justify-center bg-gray-50 p-4">
+            <div className="max-w-md w-full space-y-8 p-5 sm:p-8 bg-white rounded-lg shadow">
                 <div>
-                    <h2 className="text-center text-3xl font-bold">OpenTrusty</h2>
+                    <h2 className="flex items-center justify-center gap-2.5 text-2xl font-bold tracking-tight sm:text-3xl">
+                        <IdsMark size={38} />
+                        OpenTrusty IDS
+                    </h2>
                     <p className="mt-2 text-center text-sm text-gray-600">
                         Control Plane Login
                     </p>
@@ -114,7 +118,7 @@ export default function LoginPage() {
                     <button
                         type="submit"
                         disabled={isLoading}
-                        className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400"
+                        className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-[#007a68] hover:bg-[#006450] disabled:bg-gray-400"
                     >
                         {isLoading ? "Logging in..." : "Login"}
                     </button>

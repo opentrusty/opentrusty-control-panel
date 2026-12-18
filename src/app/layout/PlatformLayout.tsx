@@ -14,19 +14,25 @@
 
 import { Outlet, Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
+import { IdsMark } from "@/components/IdsMark";
 
 export default function PlatformLayout() {
     const { user, logout } = useAuth();
 
     return (
-        <div className="min-h-screen flex">
+        <div className="min-h-dvh flex flex-col md:flex-row">
             {/* Sidebar */}
-            <aside className="w-64 bg-gray-900 text-white">
+            <aside className="w-full shrink-0 bg-gray-900 text-white md:w-64">
                 <div className="p-4">
-                    <h1 className="text-xl font-bold">OpenTrusty Platform</h1>
+                    <h1 className="flex items-center gap-2 text-lg font-bold tracking-tight">
+                        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white">
+                            <IdsMark />
+                        </span>
+                        OpenTrusty Platform
+                    </h1>
                 </div>
 
-                <nav className="mt-8">
+                <nav className="grid grid-cols-2 pb-2 text-sm sm:grid-cols-4 md:mt-8 md:block md:text-base">
                     <Link
                         to="/platform/admins"
                         className="block px-4 py-2 hover:bg-gray-800"
@@ -55,9 +61,9 @@ export default function PlatformLayout() {
             </aside>
 
             {/* Main content */}
-            <div className="flex-1 flex flex-col">
+            <div className="min-w-0 flex-1 flex flex-col">
                 {/* Top bar */}
-                <header className="bg-white border-b px-6 py-4 flex justify-between items-center">
+                <header className="bg-white border-b px-4 sm:px-6 py-4 flex flex-wrap gap-2 justify-between items-center">
                     <h2 className="text-lg font-semibold">Platform Administration</h2>
                     <div className="flex items-center gap-4">
                         <span className="text-sm">{user?.email}</span>
@@ -71,7 +77,7 @@ export default function PlatformLayout() {
                 </header>
 
                 {/* Page content */}
-                <main className="flex-1 p-6 bg-gray-50">
+                <main className="flex-1 overflow-x-auto p-4 sm:p-6 bg-gray-50">
                     <Outlet />
                 </main>
             </div>
